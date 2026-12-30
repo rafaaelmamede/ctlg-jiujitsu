@@ -1,4 +1,4 @@
-/* Cópia da skill cartoes-em-destaque, com o preço opcional.
+/* Cópia da skill cartoes-em-destaque, com o preço e o botão opcionais.
    Cartões em destaque. const c = criaCartoes(elemento, {inicial:1}); c.vai(2); c.indice
    Eventos no elemento: "destaque" {indice} e "adicionar" {produto, preco, opcoes}. */
 function criaCartoes(raiz, { inicial = 0 } = {}) {
@@ -44,7 +44,7 @@ function criaCartoes(raiz, { inicial = 0 } = {}) {
     c.querySelector('.antes').addEventListener('click', e => vai(i - 1, e.detail === 0));
     c.querySelector('.depois').addEventListener('click', e => vai(i + 1, e.detail === 0));
     c.addEventListener('change', mostra); mostra();
-    c.querySelector('.adicionar').addEventListener('click', () => raiz.dispatchEvent(new CustomEvent('adicionar', {
+    c.querySelector('.adicionar')?.addEventListener('click', () => raiz.dispatchEvent(new CustomEvent('adicionar', {
       detail: { produto: nome.textContent, preco: preco(), opcoes: marcadas().map(o => o.value) } })));
   });
 
@@ -63,7 +63,7 @@ function criaCartoes(raiz, { inicial = 0 } = {}) {
       const e = c.querySelector(sel); e.style.bottom = 'auto';
       const h = e.offsetTop + e.offsetHeight + folga; e.style.bottom = ''; return h;
     }));
-    raiz.style.setProperty('--ha', maior('.compra', 0, 420) + 'px');
+    raiz.style.setProperty('--ha', maior('.compra', 0, 340) + 'px');
     if (!trilho) raiz.style.setProperty('--hp', maior('.resumo', 0, 232) + 'px');
   }
   document.fonts?.ready.then(ajusta);

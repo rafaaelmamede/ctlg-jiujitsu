@@ -33,6 +33,7 @@ const DADOS = {
     { foto: "equipe-6", alt: "Cinco integrantes do CT LG com medalhas" },
   ],
   // faixa: cor do círculo atrás da peça. Camisa escura no círculo claro, camisa clara no escuro
+  botaoUniforme: false,   // true mostra o "Quero este", que abre o WhatsApp
   uniformes: [
     { foto: "longa-verde", nome: "Manga longa, verde", faixa: "branca" },
     { foto: "feminina", nome: "Feminina, verde", faixa: "azul" },

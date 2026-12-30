@@ -36,10 +36,10 @@ h3{font-size:1.5rem;line-height:1.15;letter-spacing:-.01em}
 .topo nav a,.links a{font-size:1rem;font-weight:600;text-decoration:none;white-space:nowrap;padding:10px 0;background:linear-gradient(var(--acao),var(--acao)) 0 100%/0 3px no-repeat;transition:background-size .35s var(--mola)}
 .topo nav a[aria-current]{background-size:100% 3px}
 
-/* abertura: a turma se aproxima enquanto a página rola */
-.abertura{height:165svh}
+/* abertura: foto parada; só no celular ela passeia pela turma com a rolagem */
+.abertura{height:max(100svh,560px)}
 .palco{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--fundo)}
-.turma{position:absolute;left:50%;width:var(--w);max-width:none;margin-left:calc(var(--w)/-2);top:min(0px,calc(63svh - var(--w)*.615));--w:max(100vw,88svh);transform-origin:50% 72%;-webkit-mask:linear-gradient(#000 84%,#0000 99%);mask:linear-gradient(#000 84%,#0000 99%);transform:scale(calc(1 + var(--p,0)*.42));will-change:transform}
+.turma{position:absolute;left:50%;width:var(--w);max-width:none;margin-left:calc(var(--w)/-2);top:min(0px,calc(63svh - var(--w)*.615));--w:max(100vw,88svh);-webkit-mask:linear-gradient(#000 84%,#0000 99%);mask:linear-gradient(#000 84%,#0000 99%)}
 .palco::after{content:"";position:absolute;inset:0;background:linear-gradient(#07090ab3,#07090a00 22%,#0d0d0e00 58%,#0d0d0eb8 77%,var(--fundo) 98%)}
 .palco .miolo{position:absolute;z-index:1;inset:auto var(--lado) clamp(28px,5svh,56px);display:grid;grid-template-columns:2.1fr 1fr;gap:20px 40px;align-items:end}
 h1{font-size:clamp(2.6rem,4.7vw,4.3rem);text-wrap:wrap}
@@ -170,7 +170,7 @@ fieldset :checked+span{color:#111}fieldset :focus-visible+span{outline:3px solid
   .botao.fixo{display:flex;position:fixed;inset:auto 12px 12px;z-index:15;min-height:54px;box-shadow:0 0 0 5px var(--fundo);transition:background-size .4s var(--mola),transform .4s var(--mola)}.botao.fixo.some{transform:translateY(90px)}
   /* em pé, a foto fica mais larga que a tela e a rolagem passeia por toda a turma */
   .abertura{height:200svh}
-  .turma{--w:215vw;top:min(0px,calc(60svh - var(--w)*.615));left:0;margin-left:0;transform:translateX(calc(-8vw - var(--p,0)*99vw))}
+  .turma{--w:215vw;top:min(0px,calc(60svh - var(--w)*.615));left:0;margin-left:0;transform:translateX(calc(-8vw - var(--p,0)*99vw));will-change:transform}
   .palco .miolo{bottom:100px;gap:14px}h1{font-size:min(2.6rem,9.8vw);font-stretch:100%}.chamada .botao{display:none}.chamada p{margin:0;font-size:1.1rem}
   .tipos{flex-direction:column;height:480px}.tipos span{left:18px;bottom:14px}
   .equipe{grid-template-columns:1fr 1fr}

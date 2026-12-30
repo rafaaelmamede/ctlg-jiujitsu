@@ -31,7 +31,7 @@ $("#cartoes ul").innerHTML = DADOS.uniformes.map((u, i) => `<li class="cartao" d
   <div class="resumo" aria-hidden="true"><b>${u.nome}</b></div>
   <div class="compra"><h3>${u.nome}</h3>
     <fieldset><legend class="oculto">Lado da peça</legend><label><input type="radio" name="lado${i}" value="frente" checked><span>Frente</span></label><label><input type="radio" name="lado${i}" value="costas"><span>Costas</span></label></fieldset>
-    <a class="adicionar" data-zap="Oi! Vim pelo site e quero saber sobre o uniforme: ${u.nome.toLowerCase()}.">Quero este</a></div>
+    ${DADOS.botaoUniforme ? `<a class="adicionar" data-zap="Oi! Vim pelo site e quero saber sobre o uniforme: ${u.nome.toLowerCase()}.">Quero este</a>` : ""}</div>
   <button class="abrir" aria-label="Ver ${u.nome}"></button>
   <button class="seta antes" aria-label="Peça anterior">${seta("M15 5l-7 7 7 7")}</button><button class="seta depois" aria-label="Próxima peça">${seta("M9 5l7 7-7 7")}</button></li>`).join("");
 
@@ -96,19 +96,19 @@ $$("[data-palavras]").forEach((t) => {
   t.innerHTML = t.textContent.split(" ").map((p, i) => `<span class="palavra"><span style="--i:${i}">${p}</span></span>`).join(" ");
 });
 
-/* rolagem: a turma se aproxima, as faixas se esticam e o menu se recolhe */
+/* rolagem: no celular a foto passeia pela turma, as faixas se esticam e o menu se recolhe */
 const abertura = $(".abertura"), turma = $(".turma"), topo = $(".topo"), cintos = $$(".cinto");
 const entre = (x) => Math.min(1, Math.max(0, x));
 let antes = scrollY, pedido = 0;
 const rola = () => {
   pedido = 0;
   const y = scrollY, h = innerHeight;
-  topo.classList.toggle("cheio", y > abertura.offsetHeight - h);
+  topo.classList.toggle("cheio", y > Math.max(abertura.offsetHeight - h, h * .6));
   if (Math.abs(y - antes) > 6) { topo.classList.toggle("some", y > antes && y > h * .5); antes = y; }
   // no celular, o botão fixo sai quando o botão final aparece
   $(".fixo").classList.toggle("some", $(".final").getBoundingClientRect().top < h - 60);
   if (parado) return;
-  turma.style.setProperty("--p", entre(y / (abertura.offsetHeight - h)).toFixed(4));
+  turma.style.setProperty("--p", entre(y / Math.max(1, abertura.offsetHeight - h)).toFixed(4));
   const fim = y + h >= document.documentElement.scrollHeight - 4;
   cintos.forEach((c) => {
     const r = c.getBoundingClientRect(); if (r.top > h * 1.2 || r.bottom < -h) return;
