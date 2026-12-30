@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CT LG Jiu-Jitsu, em Teresina</title>
+<meta name="description" content="Jiu-jitsu com e sem kimono no Santa Isabel, em Teresina. Aulas em turma e particulares com o professor Lenilson Galvão. Aula experimental.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="icon" href="fotos/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="cartoes.css?v=12">
+<link rel="stylesheet" href="estilo.css?v=13">
+</head>
+<body>
+<a class="pular" href="#horarios">Ir para os horários</a>
+<header class="topo">
+  <a class="marca" href="#inicio"><img src="fotos/logo.webp" width="48" height="48" alt=""><span>CT LG Jiu-Jitsu</span></a>
+  <nav aria-label="Seções"><a href="#horarios">Horários</a><a href="#planos">Planos</a><a href="#professor">Professor</a><a href="#graduacoes">Graduações</a><a href="#equipe">Equipe</a><a href="#uniforme">Uniforme</a><a href="#onde">Onde fica</a></nav>
+  <a class="botao" data-zap="Oi! Vim pelo site e quero agendar a aula experimental.">Aula experimental</a>
+</header>
+
+<main id="inicio">
+  <section class="abertura">
+    <div class="palco">
+      <img class="turma" src="fotos/turma.webp" width="2000" height="1500" fetchpriority="high" alt="Turma do CT LG reunida no tatame amarelo na graduação de junho de 2026">
+      <div class="miolo">
+        <h1 data-palavras>Todo faixa-preta começou na branca.</h1>
+        <div class="chamada">
+          <p>Jiu-jitsu com e sem kimono no Santa Isabel, em Teresina.</p>
+          <a class="botao grande" data-zap="Oi! Vim pelo site e quero agendar a aula experimental.">Agendar aula experimental</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cinto" data-faixa="branca" aria-hidden="true"><i></i></div>
+
+  <section id="horarios" class="bloco">
+    <h2 data-palavras>Aulas e horários</h2>
+    <div class="tipos" id="tipos">
+      <button type="button" data-tipo="kimono" aria-pressed="false"><img src="fotos/kimono.webp" width="960" height="600" loading="lazy" alt="Turma de kimono reunida no tatame"><span><b>Com kimono</b>Segunda, quarta e sexta</span></button>
+      <button type="button" data-tipo="nogi" aria-pressed="false"><img src="fotos/sem-kimono.webp" width="967" height="604" loading="lazy" alt="Turma sem kimono de braços cruzados no tatame"><span><b>Sem kimono</b>Terça e quinta</span></button>
+    </div>
+    <div class="semana" id="semana"></div>
+  </section>
+
+  <div class="cinto" data-faixa="azul" aria-hidden="true"><i></i></div>
+
+  <section id="planos" class="bloco">
+    <h2 data-palavras>Planos</h2>
+    <div class="planos" id="lista-planos"></div>
+    <p class="nota">Todos incluem aulas com e sem kimono. Pix, dinheiro ou cartão, com o acréscimo da operadora.</p>
+  </section>
+
+  <div class="cinto" data-faixa="roxa" aria-hidden="true"><i></i></div>
+
+  <section id="professor" class="bloco professor">
+    <figure class="quadro"><img src="fotos/professor.webp" width="600" height="750" loading="lazy" alt="Professor Lenilson Galvão sorrindo, de kimono azul e faixa-preta"></figure>
+    <div>
+      <h2 data-palavras>Lenilson Galvão</h2>
+      <p id="textoProfessor"></p>
+      <h3>Aula particular</h3>
+      <p>Treino individual, no seu ritmo: técnica, competição ou começar do zero.</p>
+      <div class="particulares" id="particulares"></div>
+    </div>
+  </section>
+
+  <div class="cinto" data-faixa="marrom" aria-hidden="true"><i></i></div>
+
+  <section id="graduacoes" class="bloco">
+    <h2 data-palavras>Graduação de dezembro</h2>
+    <ul class="graduados" id="graduados"></ul>
+  </section>
+
+  <section id="equipe" class="bloco">
+    <h2 data-palavras>Equipe e campeonatos</h2>
+    <div class="equipe" id="fotos-equipe"></div>
+  </section>
+
+  <section id="uniforme" class="bloco">
+    <h2 data-palavras>Uniforme sem kimono</h2>
+    <div class="cartoes" id="cartoes" aria-label="Uniformes"><div class="halo"></div><ul></ul></div>
+  </section>
+
+  <section id="onde" class="bloco onde">
+    <div>
+      <h2 data-palavras>Onde fica</h2>
+      <p class="endereco" id="endereco"></p>
+      <p class="links"><a id="mapa" target="_blank" rel="noopener">Como chegar</a><a data-zap="Oi! Vim pelo site do CT LG.">WhatsApp</a><a id="insta" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <div class="rota" id="rota">
+      <canvas role="img" aria-label="Mapa com a rota da Ponte Estaiada até o CT LG Jiu-Jitsu"></canvas>
+      <a class="rota-abre" target="_blank" rel="noopener" aria-label="Abrir a rota no Google Maps"></a>
+      <span class="pino" aria-hidden="true"><img src="fotos/logo.webp" width="56" height="56" alt=""></span>
+      <button>Ver de novo</button>
+      <a class="fonte" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+    </div>
+  </section>
+
+  <!-- a faixa-preta termina na ponta vermelha, que é o botão -->
+  <div class="cinto final" data-faixa="preta"><i></i><a data-zap="Oi! Vim pelo site e quero agendar a aula experimental.">Agendar aula experimental</a></div>
+</main>
+
+<a class="botao fixo" data-zap="Oi! Vim pelo site e quero agendar a aula experimental.">Agendar aula experimental</a>
+<dialog id="ampliada" aria-label="Foto ampliada"><button type="button" aria-label="Fechar a foto"><img alt=""></button></dialog>
+<script src="dados.js?v=12"></script>
+<script src="cartoes.js?v=12"></script>
+<script src="rota.js?v=12"></script>
+<script src="mapa.js?v=12"></script>
+<script src="app.js?v=12"></script>
+</body>
+</html>
